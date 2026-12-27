@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru" data-style="blue">
+<head>
+<meta charset="utf-8">
+<title>AKRA Studio: портфолио</title>
+<meta name="claude:search" content="Портфолио веб-студии AKRA Studio: девять сайтов с живыми превью и ссылками, услуги, процесс работы, контакты. Космическое синее оформление с логотипом студии и орбитой работ.">
+<meta name="description" content="AKRA Studio: разработка цифровых решений для бизнеса. Девять работ, которые можно открыть и проверить.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="AKRA Studio">
+<meta property="og:description" content="Разработка цифровых решений для бизнеса. Портфолио: девять сайтов.">
+<meta property="og:image" content="https://akra-studio1.github.io/img/og-blue.jpg">
+<meta property="og:url" content="https://akra-studio1.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#040a1c">
+<link rel="icon" href="img/logo-small.webp">
+<link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script>
+  // Стиль выбирается до отрисовки, чтобы страница не мигала
+  {
+    let s = CONFIG.style;
+    if (CONFIG.showSwitch) { const q = new URLSearchParams(location.search).get("style"); try { s = q || localStorage.getItem("akra-style") || s; } catch { s = q || s; } }
+    document.documentElement.dataset.style = s === "blue" ? "blue" : "red";
+  }
+</script>
+</head>
+<body>
+<a class="skip" href="#works">К работам</a>
+<canvas class="stars" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="AKRA Studio, в начало">
+    <img src="img/logo-small.webp" width="40" height="40" alt="">
+    <span>AKRA Studio</span>
+  </a>
+  <nav aria-label="Разделы">
+    <a href="#about">О студии</a><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#contact">Контакты</a>
+  </nav>
+  <div class="switch" role="group" aria-label="Стиль презентации">
+    <button type="button" data-set="red">Графит</button><button type="button" data-set="blue">Космос</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-text">
+    <h1><span>AKRA</span> <span>Studio</span></h1>
+    <p>Разработка цифровых решений для бизнеса</p>
+    <div class="actions"><a class="btn" href="#works">Смотреть работы</a><a class="btn ghost" href="#contact">Обсудить проект</a></div>
+  </div>
+  <div class="stage">
+    <div class="slats" aria-label="Девять работ студии"></div>
+    <div class="orbit">
+      <img class="logo" src="img/logo.webp" width="960" height="945" alt="Логотип AKRA Studio: светящиеся орбиты, звезда и планеты">
+      <i class="ring" aria-hidden="true"></i><i class="comet" aria-hidden="true"></i>
+      <div class="points"></div>
+    </div>
+    <a class="now" href="#works"></a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>О студии</h2>
+  <div>
+    <p class="lead">Делаем сайты, на которых посетитель сразу понимает, что предлагает компания и как это заказать.</p>
+    <p>AKRA Studio проектирует, рисует и разрабатывает сайты для бизнеса: страницы кафе с меню и корзиной, каталоги, сайты услуг с формой заявки. Каждую работу из портфолио можно открыть и проверить самому, в том числе с телефона.</p>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="head"><h2>Портфолио</h2><div class="filter" role="group" aria-label="Показать работы по сфере"></div></div>
+  <div class="cards"></div>
+</section>
+
+<section class="services" id="services">
+  <h2>Услуги</h2>
+  <ul></ul>
+</section>
+
+<section class="process" id="process">
+  <h2>Процесс работы</h2>
+  <ol>
+    <li><h3>Обсуждение задачи</h3><p>Разбираем, чем занимается компания и что посетитель должен сделать на сайте.</p></li>
+    <li><h3>Проектирование</h3><p>Определяем разделы, порядок блоков и путь до заявки или заказа.</p></li>
+    <li><h3>Дизайн</h3><p>Создаём внешний вид сразу для телефона и для компьютера.</p></li>
+    <li><h3>Разработка</h3><p>Собираем страницы и подключаем нужное: меню, корзину, каталог, формы.</p></li>
+    <li><h3>Проверка и передача проекта</h3><p>Проверяем ссылки, формы и вид на разных экранах, затем передаём готовый сайт.</p></li>
+  </ol>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Обсудим ваш проект</h2>
+  <div class="reach"></div>
+  <p class="foot">© <span class="year">2026</span> AKRA Studio</p>
+</section>
+</main>
+
+<script src="anime.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
