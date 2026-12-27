@@ -5,7 +5,9 @@
 
   /* ---------- Разметка из config.js ---------- */
   $(".slats").innerHTML = PROJECTS.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.name}"><picture><source media="(max-width: 640px)" srcset="img/${p.id}-phone.webp"><img src="img/${p.id}-hero.webp" width="1200" height="750" alt=""></picture></button>`).join("");
-  $(".points").innerHTML = PROJECTS.map((p, i) => `<button type="button" data-i="${i}" style="--a:${i * 360 / N - 90}deg" class="${i * 360 / N > 180 ? "left" : ""}"><b></b><span>${p.name}</span></button>`).join("");
+  // Планеты стоят по кругу через 360/N градусов, 0 внизу. Подписи идут по дуге: внизу и вверху круга текст повёрнут так, чтобы читаться
+  $(".points").innerHTML = PROJECTS.map((p, i) => `<button type="button" data-i="${i}" style="--a:${i * 360 / N}deg" aria-label="${p.name}"><i><img src="img/${p.id}-planet.webp" width="240" height="240" alt=""></i></button>`).join("")
+    + `<svg viewBox="-500 -500 1000 1000" aria-hidden="true"><defs><path id="arc-low" d="M-504 0A504 504 0 0 0 504 0"/><path id="arc-up" d="M478 0A478 478 0 0 1-478 0"/></defs>${PROJECTS.map((p, i) => `<g data-name="${i}" transform="rotate(${i * 360 / N})">${["low", "up"].map((k) => `<text class="${k}"><textPath href="#arc-${k}" startOffset="50%">${p.short || p.name}</textPath></text>`).join("")}</g>`).join("")}</svg>`;
   $(".filter").innerHTML = Object.entries(GROUPS).map(([k, v]) => `<button type="button" data-g="${k}" aria-pressed="${k === "all"}">${v}</button>`).join("");
   $(".cards").innerHTML = PROJECTS.map((p) => `
     <article class="card" id="work-${p.id}" data-g="${p.group}">
@@ -39,16 +41,22 @@
   /* ---------- Первый экран: активная работа общая для обоих стилей ---------- */
   let cur = 0, timer, turn = 0;
   const show = (i) => {
-    turn += ((i - cur + N) % N) * 360 / N; cur = i;
+    const half = N >> 1; turn -= ((i - cur + N + half) % N - half) * 360 / N; cur = i;   // кратчайшим путём
     $$("[data-i]").forEach((b) => b.toggleAttribute("data-on", +b.dataset.i === i));
-    $(".comet").style.setProperty("--a", `${turn - 90}deg`);
+    $(".points").style.setProperty("--t", `${turn}deg`);
+    $$("[data-name]").forEach((g) => { const d = Math.abs((+g.dataset.name - i + N + half) % N - half); g.setAttribute("class", d === 0 ? "on" : d * 360 / N < 90 ? "is-low" : "is-up"); });
     const n = $(".now"); n.href = `#work-${PROJECTS[i].id}`; n.innerHTML = `<b>${PROJECTS[i].name}</b> <span>${PROJECTS[i].kind}</span>`;
   };
   const play = () => { clearInterval(timer); if (!calm) timer = setInterval(() => document.hidden || show((cur + 1) % N), 3200); };
   $$("[data-i]").forEach((b) => b.addEventListener("click", () => { +b.dataset.i === cur ? $(`#work-${PROJECTS[cur].id}`).scrollIntoView() : show(+b.dataset.i); play(); }));
-  $(".stage").addEventListener("pointerover", (e) => { const b = e.target.closest("[data-i]"); if (b && e.pointerType === "mouse") { show(+b.dataset.i); clearInterval(timer); } });
+  $(".slats").addEventListener("pointerover", (e) => { const b = e.target.closest("[data-i]"); if (b && e.pointerType === "mouse") { show(+b.dataset.i); clearInterval(timer); } });
   $(".stage").addEventListener("pointerleave", play);
   $(".stage").addEventListener("focusin", () => clearInterval(timer));
+  // Орбиту можно крутить пальцем
+  let sx = null; const orbit = $(".orbit");
+  orbit.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+  addEventListener("pointerup", (e) => { const d = sx === null ? 0 : e.clientX - sx; sx = null; if (Math.abs(d) > 30) { show((cur + (d > 0 ? 1 : -1) + N) % N); play(); } });
+  addEventListener("pointercancel", () => { sx = null; });
   show(0); play();
 
   /* ---------- Переключение стиля: место на странице сохраняется ---------- */
@@ -108,7 +116,7 @@
     const { animate, stagger } = anime;
     animate(".hero h1 span", { translateY: ["18%", "0%"], opacity: [0, 1], delay: stagger(110), duration: 850, ease: "outExpo" });
     animate(".slats button", { translateY: [70, 0], opacity: [0, 1], delay: stagger(45), duration: 800, ease: "outExpo" });
-    animate(".points button b", { scale: [0, 1], delay: stagger(60, { start: 250 }), duration: 600, ease: "outBack" });
+    animate(".points img", { scale: [0, 1], delay: stagger(60, { start: 250 }), duration: 600, ease: "outBack" });
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); animate(e.target, { translateY: [36, 0], opacity: [0, 1], duration: 700, ease: "outQuart", onComplete: () => { e.target.style.transform = ""; } }); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".card .info, .services li, .process li").forEach((e) => { if (e.getBoundingClientRect().top > innerHeight) io.observe(e); });
   }

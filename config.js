@@ -18,7 +18,7 @@ const PROJECTS = [
     facts: ["Каталог с ценами и сортировкой", "Корзина и заказ в WhatsApp", "Галерея", "Русский и казахский"] },
   { id: "crema", name: "Crema Noir", kind: "Кофейня", group: "food", url: SITE + "CREME-NOIR/", bg: "#15100d",
     facts: ["Заставка с чашкой кофе и звуком", "Меню с ценами и корзина", "Галерея и карта", "Русский и казахский"] },
-  { id: "latte", name: "Latte Coffee House", kind: "Кофейня, Талдыкорган", group: "food", url: SITE + "Latte_Coffe_House/", bg: "#f3efe7", mark: "Демонстрационный проект",
+  { id: "latte", name: "Latte Coffee House", short: "Latte", kind: "Кофейня, Талдыкорган", group: "food", url: SITE + "Latte_Coffe_House/", bg: "#f3efe7", mark: "Демонстрационный проект",
     facts: ["Меню с фильтром по разделам", "Адрес и контакты"] },
   { id: "tree", name: "Coffee Tree", kind: "Кофейня, Талдыкорган", group: "food", url: SITE + "Cofee-Tree/", bg: "#d9c5a5", mark: "Демонстрационный проект",
     facts: ["Меню с фильтром по разделам", "Блок о кофейне и адрес"] },
