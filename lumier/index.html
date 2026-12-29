@@ -64,8 +64,9 @@ form{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14p
 <label><input type="checkbox" id="c" required> Согласен(на) на обработку имени и телефона для записи</label>
 <button class="btn"><span>Подтвердить запись</span></button>
 <p class="ok" id="ok" role="status"></p>
+<small id="mine"></small>
 </form></section>
-<footer>Демо: данные никуда не отправляются и не сохраняются.<br>Реквизиты: ____________ · Адрес: ____________ · Политика конфиденциальности: ____________</footer>
+<footer><span id="foot"></span><br>Реквизиты: ____________ · Адрес: ____________ · Политика конфиденциальности: ____________</footer>
 <style>
 .themes{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
 .themes button{white-space:nowrap;font:600 13px Manrope,sans-serif;border:1px solid var(--acc);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}.themes button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
@@ -96,13 +97,30 @@ for(const p of P){p.y=(p.y+p.v)%1;x.font=p.s+'px serif';x.fillText(ch,(p.x+Math.
 window.anime&&anime({targets:'.hero>div>*, .arch',translateY:[30,0],opacity:[0,1],delay:anime.stagger(120),easing:'easeOutExpo'});
 const f=document.getElementById('form'),ids=['d','n','p'];
 document.getElementById('d').min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const d=document.getElementById('d');
-function slots(){const md=d.value.slice(5),all=md==='12-31';
-f.querySelectorAll('[name=t]').forEach(r=>{r.disabled=all||md==='12-30'&&r.value==='14:00';if(r.disabled)r.checked=false});
-f.querySelector('button').disabled=all;document.getElementById('ok').textContent='';
-document.getElementById('note').textContent=all?'31 декабря запись закрыта. Выберите другой день.':md==='12-30'?'30 декабря 14:00 уже занято.':''}
-d.oninput=d.onchange=slots;
-f.onsubmit=e=>{e.preventDefault();if(d.value.slice(5)==='12-31')return;const g=new FormData(f);document.getElementById('ok').textContent=`Готово (демо): ${g.get('s')}, ${document.getElementById('d').value} в ${g.get('t')}.`;};
+// Вставьте сюда адрес веб-приложения Apps Script (…/exec). Пока пусто, записи хранятся только в этом браузере, без имени и телефона.
+const API='';
+const d=document.getElementById('d'),ok=document.getElementById('ok'),note=document.getElementById('note'),send=f.querySelector('button'),times=[...f.querySelectorAll('[name=t]')];
+const local=()=>{try{return JSON.parse(localStorage.getItem('lumier'))||[]}catch{return[]}};
+async function busy(date){
+if(API){const r=await(await fetch(API+'?date='+date)).json();return r.busy}
+const md=date.slice(5);if(md==='12-31')return times.map(r=>r.value);
+return local().filter(b=>b.date===date).map(b=>b.time).concat(md==='12-30'?['14:00']:[])}
+let turn=0;
+async function slots(){const date=d.value,n=++turn;if(!date)return;send.disabled=true;note.textContent='Проверяю время…';
+let taken;try{taken=await busy(date)}catch{if(n===turn)note.textContent='Нет связи с базой. Попробуйте ещё раз.';return}
+if(n!==turn)return;
+times.forEach(r=>{r.disabled=taken.includes(r.value);if(r.disabled)r.checked=false});
+const full=times.every(r=>r.disabled);send.disabled=full;
+note.textContent=full?'На этот день запись закрыта. Выберите другой.':taken.length?'Занято: '+[...taken].sort().join(', '):''}
+d.oninput=d.onchange=()=>{ok.textContent='';slots()};
+const mine=()=>{document.getElementById('mine').textContent=local().length?'Ваши записи: '+local().map(b=>`${b.service}, ${b.date} в ${b.time}`).join('; '):''};
+f.onsubmit=async e=>{e.preventDefault();const g=new FormData(f),b={service:g.get('s'),date:d.value,time:g.get('t')};send.disabled=true;ok.textContent='Отправляю…';
+try{
+if(API){const r=await(await fetch(API,{method:'POST',body:JSON.stringify({...b,name:document.getElementById('n').value,phone:document.getElementById('p').value,consent:true})})).json();if(!r.ok){ok.textContent=r.error;return slots()}}
+else{if((await busy(b.date)).includes(b.time)){ok.textContent='Это время уже занято.';return slots()}try{localStorage.setItem('lumier',JSON.stringify([...local(),b]))}catch{}}
+ok.textContent=`Вы записаны: ${b.service}, ${b.date} в ${b.time}.`;times.forEach(r=>r.checked=false);mine();slots();
+}catch{ok.textContent='Нет связи с базой. Запись не отправлена.';send.disabled=false}};
+document.getElementById('foot').textContent=API?'Демо: запись сохраняется в таблицу салона.':'Демо: запись сохраняется только в этом браузере.';mine();
 const h=window.claude?.hot;
 h?.snapshot(()=>({v:ids.map(i=>document.getElementById(i).value),r:[...f.querySelectorAll('input:checked')].map(e=>e.id)}));
 h?.ready?.(s=>{s?.v?.forEach((v,i)=>document.getElementById(ids[i]).value=v);s?.r?.forEach(i=>document.getElementById(i).checked=true);slots()});
