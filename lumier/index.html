@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лумьер: демо салона красоты</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d2620;--card:#143229;--ink:#f6efe2;--mute:#b9c4bb;--acc:#e3bd72;--acc2:#fff2cf}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,sans-serif;transition:background .5s,color .5s;overflow-x:hidden}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02}h2{font-size:40px;margin-bottom:20px}em{color:var(--acc)}
+section,header{max-width:980px;margin:auto;padding:44px 20px;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.logo{font:italic 500 30px 'Cormorant Garamond',serif}.demo{font-size:12px;border:1px solid var(--acc);border-radius:99px;padding:3px 10px;color:var(--acc)}
+.hero{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+h1{font-size:clamp(54px,11vw,92px)}.hero p{color:var(--mute);margin:18px 0 28px;max-width:36ch}
+.arch{height:380px;border-radius:999px 999px 24px 24px;border:1px solid var(--acc);padding:10px}
+.arch div{height:100%;border-radius:inherit;background:radial-gradient(circle at 50% 30%,var(--acc2),var(--acc) 22%,var(--card) 70%);display:grid;place-items:end center;padding:24px;font:italic 30px 'Cormorant Garamond',serif}
+.btn{display:inline-block;position:relative;border:0;border-radius:99px;padding:2px;cursor:pointer;overflow:hidden;background:var(--card);font:800 15px Manrope,sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 0 30px -8px var(--acc);isolation:isolate}
+.btn::before{content:"";position:absolute;inset:-150% -20%;background:conic-gradient(transparent 0 75%,var(--acc2),transparent);animation:spin 3s linear infinite;z-index:-1}
+.btn span{display:block;background:var(--card);border-radius:inherit;padding:14px 30px}.btn:active{transform:scale(.96)}
+@keyframes spin{to{transform:rotate(1turn)}}
+</style>
+<header>
+<nav><div class="logo">Лумьер</div><div class="demo">демо-сайт</div></nav>
+<div class="hero"><div>
+<h1 id="title">Сияйте в <em>новогоднюю</em> ночь</h1>
+<p id="sub">Укладка, макияж и маникюр к празднику. Выберите удобное время за минуту.</p>
+<a class="btn" href="#book"><span>Записаться</span></a>
+</div><div class="arch"><div><i id="tag">с Новым годом</i></div></div></div>
+</header>
+<style>
+.works{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.w{flex:0 0 230px;height:300px;scroll-snap-align:start;border-radius:120px 120px 18px 18px;background:linear-gradient(160deg,var(--acc),var(--card) 65%);display:flex;flex-direction:column;justify-content:end;padding:18px}
+.w b{font:italic 26px 'Cormorant Garamond',serif}.w small{color:var(--mute)}
+.price{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}.price b{color:var(--acc);white-space:nowrap}
+</style>
+<section><h2>Наши <em>работы</em></h2><div class="works">
+<div class="w"><b>Укладка</b><small>здесь будет ваше фото</small></div><div class="w"><b>Макияж</b><small>здесь будет ваше фото</small></div>
+<div class="w"><b>Маникюр</b><small>здесь будет ваше фото</small></div><div class="w"><b>Брови</b><small>здесь будет ваше фото</small></div></div></section>
+<section><h2>Услуги</h2>
+<div class="price"><span>Праздничная укладка</span><b>от 8 000 ₸</b></div><div class="price"><span>Макияж</span><b>от 10 000 ₸</b></div>
+<div class="price"><span>Маникюр с покрытием</span><b>от 6 000 ₸</b></div><div class="price"><span>Оформление бровей</span><b>от 3 000 ₸</b></div>
+<p><small>Цены примерные, для демонстрации.</small></p></section>
+<style>
+form{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14px}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}legend{font-weight:800;margin-bottom:8px}
+.chip input{position:absolute;opacity:0}.chip span{display:block;border:1px solid var(--acc);border-radius:99px;padding:9px 16px;cursor:pointer}
+.chip input:checked+span{background:var(--acc);color:var(--bg)}.chip input:focus-visible+span{outline:3px solid var(--acc2)}
+.f{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:12px;padding:13px;font:inherit}
+.ok{color:var(--acc);font-weight:800}footer{position:relative;z-index:1;text-align:center;padding:30px 20px 90px;font-size:13px;color:var(--mute)}
+</style>
+<section id="book"><h2>Запись <em>в 3 шага</em></h2>
+<form id="form">
+<fieldset><legend>1. Услуга</legend>
+<label class="chip"><input type="radio" name="s" id="s1" value="Укладка" checked><span>Укладка</span></label><label class="chip"><input type="radio" name="s" id="s2" value="Макияж"><span>Макияж</span></label><label class="chip"><input type="radio" name="s" id="s3" value="Маникюр"><span>Маникюр</span></label><label class="chip"><input type="radio" name="s" id="s4" value="Брови"><span>Брови</span></label></fieldset>
+<fieldset><legend>2. Время</legend>
+<input class="f" type="date" id="d" aria-label="Дата" required>
+<label class="chip"><input type="radio" name="t" id="t1" value="11:00" required><span>11:00</span></label><label class="chip"><input type="radio" name="t" id="t2" value="14:00"><span>14:00</span></label><label class="chip"><input type="radio" name="t" id="t3" value="17:00"><span>17:00</span></label></fieldset>
+<fieldset><legend>3. Контакты</legend><input class="f" id="n" placeholder="Ваше имя" aria-label="Имя" required><input class="f" id="p" type="tel" placeholder="Телефон" aria-label="Телефон" required></fieldset>
+<label><input type="checkbox" id="c" required> Согласен(на) на обработку имени и телефона для записи</label>
+<button class="btn"><span>Подтвердить запись</span></button>
+<p class="ok" id="ok" role="status"></p>
+</form></section>
+<footer>Демо: данные никуда не отправляются и не сохраняются.<br>Реквизиты: ____________ · Адрес: ____________ · Политика конфиденциальности: ____________</footer>
+<style>
+.themes{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;gap:8px;overflow-x:auto;padding:12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px)}
+.themes button{white-space:nowrap;font:600 13px Manrope,sans-serif;border:1px solid var(--acc);background:none;color:var(--ink);border-radius:99px;padding:8px 14px;cursor:pointer}.themes button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+</style>
+<div class="themes" id="themes" aria-label="Праздничное оформление"></div><canvas id="fx" aria-hidden="true"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script>
+// ключ: [кнопка, фон, карточка, текст, приглушённый, акцент, свет, частица, слово, подпись]
+const T={
+ny:['Новый год','#0d2620','#143229','#f6efe2','#b9c4bb','#e3bd72','#fff2cf','•','Сияйте в <em>новогоднюю</em> ночь','с Новым годом'],
+w8:['8 марта','#fbeef0','#fff8f8','#43222c','#7d5a63','#b4466a','#e58aa5','❀','<em>Весна</em> вам к лицу','с 8 марта'],
+nz:['Наурыз','#07363c','#0d474d','#f2fbf5','#aed0cc','#63d6bd','#fff0a8','✿','Обновление к <em>Наурызу</em>','Наурыз мейрамы'],
+m9:['7 и 9 мая','#2a0f12','#3d171b','#f8ece0','#cdb3a8','#cf9457','#ffd9a0','✦','Красота к <em>майским</em> дням','с праздником'],
+rd:['25 окт · 16 дек','#062c4a','#0b3d63','#f4fbff','#abc8dc','#f2c94c','#8fdcff','◆','Образ к <em>празднику</em>','Тәуелсіздік · Республика']};
+const bar=document.getElementById('themes'),cv=document.getElementById('fx'),x=cv.getContext('2d');let ch='•',col='#fff';
+function set(k){const t=T[k];['bg','card','ink','mute','acc','acc2'].forEach((v,i)=>document.documentElement.style.setProperty('--'+v,t[i+1]));
+ch=t[7];col=t[6];document.getElementById('title').innerHTML=t[8];document.getElementById('tag').textContent=t[9];
+[...bar.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+for(const k in T){const b=document.createElement('button');b.textContent=T[k][0];b.dataset.k=k;b.onclick=()=>set(k);bar.append(b)}
+const now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),
+auto=md>=1214&&md<=1217||md>=1020&&md<=1027?'rd':md>=1215||md<=110?'ny':md>=301&&md<=310?'w8':md>=314&&md<=325?'nz':md>=501&&md<=510?'m9':'ny';set(auto);
+const P=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),s:8+Math.random()*14,v:.0004+Math.random()*.0009}));
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function draw(n){x.clearRect(0,0,cv.width,cv.height);x.fillStyle=col;x.globalAlpha=.6;
+for(const p of P){p.y=(p.y+p.v)%1;x.font=p.s+'px serif';x.fillText(ch,(p.x+Math.sin(n/1500+p.s)*.015)*cv.width,p.y*cv.height)}requestAnimationFrame(draw)})(0);
+window.anime&&anime({targets:'.hero>div>*, .arch',translateY:[30,0],opacity:[0,1],delay:anime.stagger(120),easing:'easeOutExpo'});
+const f=document.getElementById('form'),ids=['d','n','p'];
+document.getElementById('d').min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+f.onsubmit=e=>{e.preventDefault();const g=new FormData(f);document.getElementById('ok').textContent=`Готово (демо): ${g.get('s')}, ${document.getElementById('d').value} в ${g.get('t')}.`;};
+const h=window.claude?.hot;
+h?.snapshot(()=>({v:ids.map(i=>document.getElementById(i).value),r:[...f.querySelectorAll('input:checked')].map(e=>e.id)}));
+h?.ready?.(s=>{s?.v?.forEach((v,i)=>document.getElementById(ids[i]).value=v);s?.r?.forEach(i=>document.getElementById(i).checked=true)});
+</script></body></html>

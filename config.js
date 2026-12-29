@@ -30,16 +30,18 @@ const PROJECTS = [
     facts: ["Заставка с автомобилем", "Услуги и галерея", "Форма заявки"] },
   { id: "upgrade", name: "UPGRADE", kind: "Обучение", group: "edu", url: SITE + "UPGRADE-DEMO/", bg: "#0f0e1c", mark: "Концепт сайта",
     facts: ["Три программы: START, PRO, EXPERT", "Выбор программы в форме", "Заявка открывает WhatsApp"] },
+  { id: "lumier", name: "Лумьер", kind: "Салон красоты", group: "beauty", url: SITE + "lumier/", bg: "#0d2620", mark: "Демонстрационный проект",
+    facts: ["Праздничные темы оформления", "Услуги и примерные цены", "Демо-форма записи в 3 шага"] },
 ];
 
-const GROUPS = { all: "Все", food: "Кафе и кофейни", home: "Мебель", auto: "Авто", edu: "Обучение" };
+const GROUPS = { all: "Все", food: "Кафе и кофейни", beauty: "Красота", home: "Мебель", auto: "Авто", edu: "Обучение" };
 
 // see: на каких работах из портфолио это можно посмотреть
 const SERVICES = [
   { name: "Разработка сайтов для бизнеса", see: ["burger", "art", "zevrx"] },
   { name: "Сайты-визитки и корпоративные сайты", see: ["latte", "tree", "bid"] },
   { name: "Каталоги продукции и интернет-магазины", see: ["tiramisu", "burger", "crema"] },
-  { name: "Сайты для услуг и компаний", see: ["zevrx", "upgrade", "art"] },
+  { name: "Сайты для услуг и компаний", see: ["zevrx", "upgrade", "lumier"] },
   { name: "Формы заявок и обратной связи", see: ["art", "bid", "upgrade"] },
   { name: "Интерактивные калькуляторы и конфигураторы", see: [] },
 ];
