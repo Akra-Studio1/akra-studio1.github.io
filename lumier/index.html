@@ -3,7 +3,7 @@
 <title>Лумьер: демо салона красоты</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d2620;--card:#143229;--ink:#f6efe2;--mute:#b9c4bb;--acc:#e3bd72;--acc2:#fff2cf}
+:root{--bg:#f3eee7;--card:#fffaf4;--ink:#2b211d;--mute:#6f6059;--acc:#8c4a34;--acc2:#e8c3ab}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,sans-serif;transition:background .5s,color .5s;overflow-x:hidden}
 h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02}h2{font-size:40px;margin-bottom:20px}em{color:var(--acc)}
@@ -21,15 +21,16 @@ h1{font-size:clamp(54px,11vw,92px)}.hero p{color:var(--mute);margin:18px 0 28px;
 .btn{display:inline-block;position:relative;border:0;border-radius:99px;padding:2px;cursor:pointer;overflow:hidden;background:var(--card);font:800 15px Manrope,sans-serif;color:var(--ink);text-decoration:none;box-shadow:0 0 30px -8px var(--acc);isolation:isolate}
 .btn::before{content:"";position:absolute;inset:-150% -20%;background:conic-gradient(transparent 0 75%,var(--acc2),transparent);animation:spin 3s linear infinite;z-index:-1}
 .btn span{display:block;background:var(--card);border-radius:inherit;padding:14px 30px}.btn:active{transform:scale(.96)}
+[data-k=df] .arch div{background:radial-gradient(circle at 50% 28%,#fff8f0,#edcdb8 38%,#c9937a)}
 @keyframes spin{to{transform:rotate(1turn)}}
 </style>
 <header>
 <nav><div class="logo">Лумьер</div><div class="demo">демо-сайт</div></nav>
 <div class="hero"><div>
-<h1 id="title">Сияйте в <em>новогоднюю</em> ночь</h1>
-<p id="sub">Укладка, макияж и маникюр к празднику. Выберите удобное время за минуту.</p>
+<h1 id="title">Ваша красота <em>каждый</em> день</h1>
+<p id="sub">Укладка, макияж и маникюр. Выберите удобное время за минуту.</p>
 <a class="btn" href="#book"><span>Записаться</span></a>
-</div><div class="arch"><div><i id="tag">с Новым годом</i></div></div></div>
+</div><div class="arch"><div><i id="tag">Лумьер</i></div></div></div>
 </header>
 <style>
 .works{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
@@ -41,7 +42,7 @@ h1{font-size:clamp(54px,11vw,92px)}.hero p{color:var(--mute);margin:18px 0 28px;
 <div class="w"><b>Укладка</b><small>здесь будет ваше фото</small></div><div class="w"><b>Макияж</b><small>здесь будет ваше фото</small></div>
 <div class="w"><b>Маникюр</b><small>здесь будет ваше фото</small></div><div class="w"><b>Брови</b><small>здесь будет ваше фото</small></div></div></section>
 <section><h2>Услуги</h2>
-<div class="price"><span>Праздничная укладка</span><b>от 8 000 ₸</b></div><div class="price"><span>Макияж</span><b>от 10 000 ₸</b></div>
+<div class="price"><span id="hair">Укладка</span><b>от 8 000 ₸</b></div><div class="price"><span>Макияж</span><b>от 10 000 ₸</b></div>
 <div class="price"><span>Маникюр с покрытием</span><b>от 6 000 ₸</b></div><div class="price"><span>Оформление бровей</span><b>от 3 000 ₸</b></div>
 <p><small>Цены примерные, для демонстрации.</small></p></section>
 <style>
@@ -49,7 +50,7 @@ form{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14p
 .chip input{position:absolute;opacity:0}.chip span{display:block;border:1px solid var(--acc);border-radius:99px;padding:9px 16px;cursor:pointer}
 .chip input:checked+span{background:var(--acc);color:var(--bg)}.chip input:focus-visible+span{outline:3px solid var(--acc2)}
 .f{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--mute);border-radius:12px;padding:13px;font:inherit}
-.ok{color:var(--acc);font-weight:800}footer{position:relative;z-index:1;text-align:center;padding:30px 20px 90px;font-size:13px;color:var(--mute)}
+.ok{color:var(--acc);font-weight:800}.chip input:disabled+span{opacity:.4;text-decoration:line-through;cursor:not-allowed}.btn:disabled{opacity:.4;cursor:not-allowed}footer{position:relative;z-index:1;text-align:center;padding:30px 20px 90px;font-size:13px;color:var(--mute)}
 </style>
 <section id="book"><h2>Запись <em>в 3 шага</em></h2>
 <form id="form">
@@ -57,6 +58,7 @@ form{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14p
 <label class="chip"><input type="radio" name="s" id="s1" value="Укладка" checked><span>Укладка</span></label><label class="chip"><input type="radio" name="s" id="s2" value="Макияж"><span>Макияж</span></label><label class="chip"><input type="radio" name="s" id="s3" value="Маникюр"><span>Маникюр</span></label><label class="chip"><input type="radio" name="s" id="s4" value="Брови"><span>Брови</span></label></fieldset>
 <fieldset><legend>2. Время</legend>
 <input class="f" type="date" id="d" aria-label="Дата" required>
+<p id="note" class="ok" style="width:100%" role="status"></p>
 <label class="chip"><input type="radio" name="t" id="t1" value="11:00" required><span>11:00</span></label><label class="chip"><input type="radio" name="t" id="t2" value="14:00"><span>14:00</span></label><label class="chip"><input type="radio" name="t" id="t3" value="17:00"><span>17:00</span></label></fieldset>
 <fieldset><legend>3. Контакты</legend><input class="f" id="n" placeholder="Ваше имя" aria-label="Имя" required><input class="f" id="p" type="tel" placeholder="Телефон" aria-label="Телефон" required></fieldset>
 <label><input type="checkbox" id="c" required> Согласен(на) на обработку имени и телефона для записи</label>
@@ -73,18 +75,20 @@ form{background:var(--card);border-radius:28px;padding:24px;display:grid;gap:14p
 <script>
 // ключ: [кнопка, фон, карточка, текст, приглушённый, акцент, свет, частица, слово, подпись]
 const T={
+df:['Обычные дни','#f3eee7','#fffaf4','#2b211d','#6f6059','#8c4a34','#e8c3ab','','Ваша красота <em>каждый</em> день','Лумьер'],
 ny:['Новый год','#0d2620','#143229','#f6efe2','#b9c4bb','#e3bd72','#fff2cf','•','Сияйте в <em>новогоднюю</em> ночь','с Новым годом'],
 w8:['8 марта','#fbeef0','#fff8f8','#43222c','#7d5a63','#b4466a','#e58aa5','❀','<em>Весна</em> вам к лицу','с 8 марта'],
 nz:['Наурыз','#07363c','#0d474d','#f2fbf5','#aed0cc','#63d6bd','#fff0a8','✿','Обновление к <em>Наурызу</em>','Наурыз мейрамы'],
 m9:['7 и 9 мая','#2a0f12','#3d171b','#f8ece0','#cdb3a8','#cf9457','#ffd9a0','✦','Красота к <em>майским</em> дням','с праздником'],
 rd:['25 окт · 16 дек','#062c4a','#0b3d63','#f4fbff','#abc8dc','#f2c94c','#8fdcff','◆','Образ к <em>празднику</em>','Тәуелсіздік · Республика']};
 const bar=document.getElementById('themes'),cv=document.getElementById('fx'),x=cv.getContext('2d');let ch='•',col='#fff';
-function set(k){const t=T[k];['bg','card','ink','mute','acc','acc2'].forEach((v,i)=>document.documentElement.style.setProperty('--'+v,t[i+1]));
+function set(k){const t=T[k];document.documentElement.dataset.k=k;['bg','card','ink','mute','acc','acc2'].forEach((v,i)=>document.documentElement.style.setProperty('--'+v,t[i+1]));
 ch=t[7];col=t[6];document.getElementById('title').innerHTML=t[8];document.getElementById('tag').textContent=t[9];
+document.getElementById('sub').textContent='Укладка, макияж и маникюр'+(k==='df'?'':' к празднику')+'. Выберите удобное время за минуту.';
+document.getElementById('hair').textContent=k==='df'?'Укладка':'Праздничная укладка';
 [...bar.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
 for(const k in T){const b=document.createElement('button');b.textContent=T[k][0];b.dataset.k=k;b.onclick=()=>set(k);bar.append(b)}
-const now=new Date(),md=(now.getMonth()+1)*100+now.getDate(),
-auto=md>=1214&&md<=1217||md>=1020&&md<=1027?'rd':md>=1215||md<=110?'ny':md>=301&&md<=310?'w8':md>=314&&md<=325?'nz':md>=501&&md<=510?'m9':'ny';set(auto);
+const now=new Date();set('df');
 const P=Array.from({length:35},()=>({x:Math.random(),y:Math.random(),s:8+Math.random()*14,v:.0004+Math.random()*.0009}));
 const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)(function draw(n){x.clearRect(0,0,cv.width,cv.height);x.fillStyle=col;x.globalAlpha=.6;
@@ -92,8 +96,14 @@ for(const p of P){p.y=(p.y+p.v)%1;x.font=p.s+'px serif';x.fillText(ch,(p.x+Math.
 window.anime&&anime({targets:'.hero>div>*, .arch',translateY:[30,0],opacity:[0,1],delay:anime.stagger(120),easing:'easeOutExpo'});
 const f=document.getElementById('form'),ids=['d','n','p'];
 document.getElementById('d').min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-f.onsubmit=e=>{e.preventDefault();const g=new FormData(f);document.getElementById('ok').textContent=`Готово (демо): ${g.get('s')}, ${document.getElementById('d').value} в ${g.get('t')}.`;};
+const d=document.getElementById('d');
+function slots(){const md=d.value.slice(5),all=md==='12-31';
+f.querySelectorAll('[name=t]').forEach(r=>{r.disabled=all||md==='12-30'&&r.value==='14:00';if(r.disabled)r.checked=false});
+f.querySelector('button').disabled=all;document.getElementById('ok').textContent='';
+document.getElementById('note').textContent=all?'31 декабря запись закрыта. Выберите другой день.':md==='12-30'?'30 декабря 14:00 уже занято.':''}
+d.oninput=d.onchange=slots;
+f.onsubmit=e=>{e.preventDefault();if(d.value.slice(5)==='12-31')return;const g=new FormData(f);document.getElementById('ok').textContent=`Готово (демо): ${g.get('s')}, ${document.getElementById('d').value} в ${g.get('t')}.`;};
 const h=window.claude?.hot;
 h?.snapshot(()=>({v:ids.map(i=>document.getElementById(i).value),r:[...f.querySelectorAll('input:checked')].map(e=>e.id)}));
-h?.ready?.(s=>{s?.v?.forEach((v,i)=>document.getElementById(ids[i]).value=v);s?.r?.forEach(i=>document.getElementById(i).checked=true)});
+h?.ready?.(s=>{s?.v?.forEach((v,i)=>document.getElementById(ids[i]).value=v);s?.r?.forEach(i=>document.getElementById(i).checked=true);slots()});
 </script></body></html>
